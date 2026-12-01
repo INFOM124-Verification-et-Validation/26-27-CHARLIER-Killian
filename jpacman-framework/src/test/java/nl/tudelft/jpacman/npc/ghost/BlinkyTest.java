@@ -215,4 +215,27 @@ public class BlinkyTest {
 
         assertThat(aiDirection.isEmpty()).isTrue();
     }
+
+    @Test
+    public void testPause() {
+        List<String> map = new ArrayList<>();
+        map.add("###########");
+        map.add("#        P#");
+        map.add("#    B    #");
+        map.add("#         #");
+        map.add("#         #");
+        map.add("#         #");
+        map.add("#         #");
+        map.add("###########");
+
+        Level currentLevel = ghostMapParser.parseMap(map);
+        currentLevel.registerPlayer(player);
+        Blinky blinky = Navigation.findUnitInBoard(Blinky.class, currentLevel.getBoard());
+        blinky.setMovement(4);
+
+        currentLevel.stop();
+        currentLevel.start();
+
+        assertThat(blinky.getMovement()).isEqualTo(4);
+    }
 }

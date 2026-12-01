@@ -124,4 +124,8 @@ public class Blinky extends Ghost {
     public void setMovement(int movement) {
         this.movement = movement;
     }
+
+    public int getMovement() {
+        return this.movement;
+    }
 }
